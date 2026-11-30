@@ -1,4 +1,5 @@
 """Síntese de voz: Piper (qualidade) ou espeak-ng (leve)."""
+import re
 import os
 import shutil
 import subprocess
