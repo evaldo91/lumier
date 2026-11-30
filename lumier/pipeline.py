@@ -60,7 +60,7 @@ def _salvar_transcricoes(historico_en: list[str], historico_pt: list[str]) -> No
 from datetime import datetime
 
 
-def run_pipeline(modo_voz: str | None, modelo_ollama: str | None) -> None:
+def run_pipeline(modo_voz: str | None, modelo_ollama: str | None, voz_piper: str | None = None) -> None:
     """Executa o pipeline completo."""
     # Override do modelo Ollama se passado
     if modelo_ollama:
@@ -86,7 +86,7 @@ def run_pipeline(modo_voz: str | None, modelo_ollama: str | None) -> None:
     # Componentes
     transcritor = Transcritor()
     tradutor = Tradutor()
-    voz = SintetizadorVoz(modo_voz, saida_fisica)
+    voz = SintetizadorVoz(modo_voz, saida_fisica, voz_piper)
 
     with console.status(Text(f"Carregando Faster-Whisper ({WHISPER_MODEL} / INT8)…", style=_cor('cinza')),
                         spinner="dots", spinner_style=_cor('roxo')):
