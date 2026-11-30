@@ -1,9 +1,16 @@
 .env
+venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 /tmp/lumier/
 models/
 voz/
-transcirca/
+transcricoes/
 *.wav
 *.part
+dist/
+build/
+*.egg-info/
