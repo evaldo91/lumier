@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+/tmp/lumier/
+models/
+voz/
+transcirca/
+*.wav
+*.part
