@@ -1,4 +1,6 @@
 """Pipeline principal: ffmpeg → Whisper → Ollama → Voz."""
+from rich.text import Text
+from rich.rule import Rule
 import glob
 import queue
 import threading
@@ -7,6 +9,9 @@ import wave
 from pathlib import Path
 
 import numpy as np
+def _cor(nome):
+    from .config import CORES
+    return CORES.get(nome, "white")
 
 from .config import (
     CHUNK_DIR, SINK, SEGUNDOS_CHUNK, MAX_PALAVRAS, FILA_VOZ_MAX,
@@ -195,11 +200,6 @@ def run_pipeline(modo_voz: str | None, modelo_ollama: str | None) -> None:
         mostrar_resumo(len(historico_pt), duracao_total)
 
     # Status line
-    from rich.text import Text
-    from rich.rule import Rule
-    def _cor(nome):
-        from .config import CORES
-        return CORES.get(nome, "white")
 
     status = console.status(linha_status("", False, False, False, inicio, ""), spinner="dots", spinner_style=_cor('ciano'))
     status.start()
